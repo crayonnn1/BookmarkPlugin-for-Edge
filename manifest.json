@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Multi-Column Bookmarks",
+  "version": "1.0",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "description": "solve the problem of too many bookmarks by displaying them in multiple columns instead of one long list.",
+  "permissions": [
+  "bookmarks",
+  "favicon"
+    ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "View Multi-Column Bookmarks"
+  }
+}

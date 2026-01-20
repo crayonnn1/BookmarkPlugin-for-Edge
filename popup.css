@@ -1,0 +1,145 @@
+/* 全局容器设置 */
+body {
+  /* 弹出框的可见视口宽度固定为 800px */
+  width: 800px; 
+  height: 600px;
+  margin: 0;
+  padding: 0; /* 移除 padding 以免干扰计算 */
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background-color: #fff;
+  /* 允许内容超出 800px 时横向滚动 */
+  overflow-x: auto; 
+  overflow-y: hidden;
+}
+/* 针对 Webkit 内核美化滚动条（可选，让界面更精致） */
+body::-webkit-scrollbar {
+  height: 8px;
+}
+body::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+/* 主容器：书签列表 */
+.column-container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  /* 高度必须减去底部滚动条预留空间，否则会触发纵向滚动 */
+  height: 580px; 
+  /* 关键：宽度根据内容自适应，不要限制在 800px */
+  width: max-content; 
+  padding: 10px;
+  gap: 2px 20px;
+}
+
+/* 书签和文件夹条目的宽度固定，确保列齐 */
+.bookmark-item-wrapper, .folder-item {
+  width: 200px; /* 固定每一列的宽度 */
+  flex-shrink: 0;
+}
+
+/* 书签条目样式：去掉蓝字下划线 */
+.bookmark-item-wrapper {
+  display: flex;
+  align-items: center;
+  width: 200px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+.bookmark-item-wrapper:hover {
+  background-color: #f0f0f0;
+}
+
+.bookmark-link {
+  text-decoration: none; /* 去掉下划线 */
+  color: #333;           /* 黑色文字 */
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.favicon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+/* 文件夹条目 */
+.folder-item {
+  position: relative; 
+  width: 200px;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.folder-item:hover {
+  background-color: #f0f0f0;
+}
+
+/* 二级面板 */
+.sub-panel {
+  display: none;
+  position: absolute;
+  top: 0;           /* 默认对齐父元素顶部 */
+  left: 100%; 
+  z-index: 9999;
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 4px 4px 15px rgba(0,0,0,0.15);
+  padding: 10px;
+  min-width: 200px;
+  max-height: 400px; /* 面板最大高度 */
+  overflow-y: auto;
+}
+
+/* 当检测到下方空间不足时，切换为底部对齐 */
+.sub-panel.pop-top {
+  top: auto;        /* 清除顶部对齐 */
+  bottom: 0;        /* 底部与父文件夹对齐，向上展开 */
+}
+
+/* 当检测到右侧空间不足时，改为向左弹出 */
+.sub-panel.pop-left {
+  left: auto;
+  right: 100%;
+}
+
+.folder-item.active > .sub-panel {
+  display: block;
+}
+
+
+.header {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+.scroll-wrapper {
+  /* 600px(body高度) - 40px(header高度) - 20px(padding) */
+  height: 540px; 
+  width: 800px;
+  overflow-x: auto; /* 这里负责横向滚动 */
+  overflow-y: hidden;
+}
+
+.column-container {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  height: 100%;      /* 撑满 scroll-wrapper 的高度 */
+  width: max-content; /* 关键：根据列数自动伸展宽度 */
+  padding: 10px;
+  gap: 2px 20px;
+}
